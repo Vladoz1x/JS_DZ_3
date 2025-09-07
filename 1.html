@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Простий тест</title>
+</head>
+<body>
+  <h2>Тест з відповідями "Так" або "Ні"</h2>
+  <div id="test"></div>
+  <div id="result"></div>
+
+  <script>
+
+    const questions = [
+      "Вам подобається програмування?",
+      "Ви користуєтеся JavaScript?",
+      "Хотіли б ви вивчати нові технології?",
+      "Ви вважаєте себе наполегливою людиною?"
+    ];
+
+    
+    const scores = [2, 3, 2, 1];
+
+    let current = 0;     
+    let total = 0;       
+    const testDiv = document.getElementById("test");
+    const resultDiv = document.getElementById("result");
+
+    function showQuestion() {
+      if (current < questions.length) {
+        testDiv.innerHTML = `
+          <p><b>Питання ${current + 1}:</b> ${questions[current]}</p>
+          <button onclick="answer('yes')">Так</button>
+          <button onclick="answer('no')">Ні</button>
+        `;
+      } else {
+        testDiv.innerHTML = "";
+        resultDiv.innerHTML = `<h3>Ваш результат: ${total} балів</h3>`;
+      }
+    }
+
+    function answer(choice) {
+      if (choice === "yes") {
+        total += scores[current];
+      }
+      current++;
+      showQuestion();
+    }
+
+    showQuestion();
+
+
+  </script>
+</body>
+</html>

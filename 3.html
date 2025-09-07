@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Простий розбір URL</title>
+</head>
+<body>
+  <h2>Розбір URL</h2>
+  <input type="text" id="url" value="http://www.ufa.com.ua/utilites/hdd/out.php?sort=2" size="60">
+  <button onclick="parseUrl()">Розібрати</button>
+
+  <pre id="result"></pre>
+
+  <script>
+    function parseUrl() {
+      let url = document.getElementById("url").value.trim();
+      let result = "";
+
+      let protocolEnd = url.indexOf("://");
+      let protocol = url.substring(0, protocolEnd);
+      result += "Протокол: " + protocol + "\n";
+
+      let hostStart = protocolEnd + 3;
+      let hostEnd = url.indexOf("/", hostStart);
+      if (hostEnd === -1) hostEnd = url.length;
+      let host = url.substring(hostStart, hostEnd);
+      result += "Хост: " + host + "\n";
+
+      let pathAndMore = url.substring(hostEnd); 
+
+      let query = "";
+      let queryPos = pathAndMore.indexOf("?");
+      if (queryPos !== -1) {
+        query = pathAndMore.substring(queryPos + 1);
+        pathAndMore = pathAndMore.substring(0, queryPos);
+      }
+
+      let lastSlash = pathAndMore.lastIndexOf("/");
+      let path = pathAndMore.substring(0, lastSlash + 1);
+      let file = pathAndMore.substring(lastSlash + 1);
+
+      result += "Шлях: " + path + "\n";
+      result += "Файл: " + (file ? file : "(немає)") + "\n";
+      result += "Рядок запиту: " + (query ? query : "(немає)") + "\n";
+
+      document.getElementById("result").textContent = result;
+    }
+  </script>
+</body>
+</html>
